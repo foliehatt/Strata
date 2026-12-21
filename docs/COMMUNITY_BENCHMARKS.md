@@ -20,6 +20,8 @@ and their limits. Report what you actually measured and label estimates separate
 
 ## Community reports
 
+- [2026-12-20: same rig, two weeks later](bench-results/2026-12-20-standard-rtx-3080-qwen4-ud-iq4-xs/README.md):
+  same protocol and corpus; Strata `0.2.36` (`498e83443`) + `strata-q4-lite` `0.1.84`, same local serve patches; decode 97.2 / 97.9 / 102.3 tok/s, prompt 2,781.1 / 3,055.7 tok/s, TTFT 1.48 / 5.38 s, sanity 11/12 (I2 fails identically to the baseline). Against the 2026-12-06 report on this machine, the engine 0.1.75.1 → 0.1.84 and serve 0.2.28 → 0.2.36 upgrades moved decode ≤±2% (flat), prefill +5%, TTFT −0.1–0.25 s.
 - [2026-12-06: AMD Radeon RX 7900 XTX 24 GB (gfx1100), Windows 11, 32 GB RAM](bench-results/2026-12-06-community-rx-7900-xtx-32gb-ram-qwen4-ud-q4-k-xl/README.md):
   official Strata desktop `0.2.28` (`strata-q4-lite` `0.1.75.1`, `windows-x86_64-hip-rdna3`), `Qwen4-35B-A3B` `UD-Q4_K_XL` (reported in #8330 by `@icocoon`; `--ram-keep-gib 4` restores the full lend region on 32 GB RAM).
 - [2026-12-06: NVIDIA RTX 5070 12 GB, Ryzen 7 9700X, 126 GB RAM, Windows 11](bench-results/2026-12-06-community-rtx-5070-12gb-qwen4-ultra-loop/README.md):
